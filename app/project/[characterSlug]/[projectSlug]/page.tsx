@@ -135,9 +135,20 @@ export default async function ProjectPage({
   return (
     <div
       className="min-h-screen"
-      style={{ backgroundColor: character.color }}
+      style={{
+        backgroundColor: character.color,
+        // Color runs under the notch/home indicator; content stays clear of them
+        paddingLeft: "env(safe-area-inset-left)",
+        paddingRight: "env(safe-area-inset-right)",
+        paddingBottom: "env(safe-area-inset-bottom)",
+      }}
     >
-      <header className="sticky top-0 z-10 flex items-center justify-between px-4 py-4 md:px-8 md:py-6">
+      {/* Solid so scrolled photos don't show through behind "Back", and padded
+          so it sticks below the status bar instead of under it */}
+      <header
+        className="sticky top-0 z-10 flex items-center justify-between px-4 pb-4 md:px-8 md:pb-6 pt-[calc(1rem+env(safe-area-inset-top))] md:pt-[calc(1.5rem+env(safe-area-inset-top))]"
+        style={{ backgroundColor: character.color }}
+      >
         <Link
           href={`/?character=${characterSlug}&projects=1`}
           className="flex items-center gap-2 hover:opacity-80 transition-opacity"

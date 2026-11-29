@@ -212,12 +212,12 @@ export default function Chatbot() {
     <div
       className={`fixed z-50 chatbot-shell${open ? "" : " chatbot-shell--collapsed"}`}
       style={{
-        right: "16px",
-        bottom: "16px",
+        right: "calc(16px + env(safe-area-inset-right))",
+        bottom: "calc(16px + env(safe-area-inset-bottom))",
         width: open ? `${EXPANDED.width}px` : `${COLLAPSED.width}px`,
         height: open ? `${EXPANDED.height}px` : `${COLLAPSED.height}px`,
-        maxWidth: "calc(100vw - 32px)",
-        maxHeight: "calc(100dvh - 32px)",
+        maxWidth: "calc(100vw - 32px - env(safe-area-inset-left) - env(safe-area-inset-right))",
+        maxHeight: "calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom))",
         background: open ? "#ffffff" : theme.accent,
         border: "3px solid #171717",
         borderRadius: open ? `${EXPANDED.radius}px` : `${COLLAPSED.radius}px`,

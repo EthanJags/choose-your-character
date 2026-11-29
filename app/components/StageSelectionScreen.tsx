@@ -282,38 +282,36 @@ export default function StageSelectionScreen({
   };
 
   return (
+    // Full-bleed background, under the notch and home indicator too
     <div
       ref={containerRef}
-      className="relative w-full overflow-hidden"
+      className="relative w-full h-dvh overflow-hidden"
       style={{
-        // Frame the scene to the part of the screen that's actually visible:
-        // the body already pads by the safe areas, so take them off the height.
-        // In-app browsers (X, Instagram) are short and report large insets, so
-        // using 100vh here pushed the name banner and dots off the bottom.
-        height: "calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))",
-        // Children size with cqh (% of this frame's height) instead of vh
-        containerType: "size",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
+        backgroundImage: "url('/background.png')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
       }}
     >
-      {/* Background, fixed so it also fills the phone's safe areas (notch and
-          home-indicator strips) that the body's safe-area padding leaves empty */}
+      <div className="absolute inset-0 bg-black/40" />
+      {/* The scene is framed to the visible area inside the safe-area insets.
+          In-app browsers (X, Instagram) are short and report big insets, so
+          sizing to the full viewport pushed the banner and dots off-screen.
+          Children size with cqh (% of this frame's height) instead of vh. */}
       <div
-        aria-hidden
-        className="fixed inset-0 pointer-events-none"
+        className="absolute"
         style={{
-          backgroundImage: "url('/background.png')",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          backgroundRepeat: "no-repeat",
+          top: "env(safe-area-inset-top)",
+          right: "env(safe-area-inset-right)",
+          bottom: "env(safe-area-inset-bottom)",
+          left: "env(safe-area-inset-left)",
+          containerType: "size",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
         }}
       >
-        <div className="absolute inset-0 bg-black/40" />
-      </div>
-
       {/* Top bar toggle */}
       <div className="absolute top-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1 px-1 py-1 bg-white rounded-full shadow-lg">
         <button
@@ -494,6 +492,7 @@ export default function StageSelectionScreen({
       )}
 
       {activeTab === "about" && <AboutSection />}
+      </div>
     </div>
   );
 }

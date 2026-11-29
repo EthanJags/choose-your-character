@@ -67,7 +67,7 @@ export default function SoundToggle() {
   return (
     <button
       onClick={toggleSound}
-      className="fixed bottom-4 left-4 z-50 p-2 hover:opacity-80 transition-opacity"
+      className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-[calc(1rem+env(safe-area-inset-left))] z-50 p-2 hover:opacity-80 transition-opacity"
       aria-label={isSoundOn ? "Turn sound off" : "Turn sound on"}
       style={{ width: "48px", height: "48px" }}
     >
