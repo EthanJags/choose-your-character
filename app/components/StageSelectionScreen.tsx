@@ -375,7 +375,7 @@ export default function StageSelectionScreen({
               so the heading doesn't cover the tabs on short/landscape screens.
               On short portrait phones (in-app browsers) it drops to one line so
               "Ethan" doesn't run into the circle. */}
-          <h1 className="text-[min(4.75rem,20vw,11vh)] short-phone:text-[min(11vw,12vh)] short-phone:whitespace-nowrap md:text-[min(6rem,12vw,12vh)] leading-none text-white text-center uppercase absolute z-20 top-[max(4.75rem,calc(16vh-0.5lh))] md:top-[max(5rem,calc(20vh-0.5lh))] left-0 right-0 mx-5 lg:mx-20 pointer-events-none">
+          <h1 className="text-[min(17.5vw,10vh)] short-phone:text-[min(11vw,12vh)] short-phone:whitespace-nowrap md:text-[min(6rem,12vw,12vh)] leading-none text-white text-center uppercase absolute z-20 top-[max(4.75rem,calc(16vh-0.5lh))] md:top-[max(5rem,calc(20vh-0.5lh))] left-0 right-0 mx-5 lg:mx-20 pointer-events-none">
             {uiStrings.selectCharacter}
           </h1>
 
