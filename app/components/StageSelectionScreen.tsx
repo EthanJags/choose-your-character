@@ -284,8 +284,15 @@ export default function StageSelectionScreen({
   return (
     <div
       ref={containerRef}
-      className="min-h-screen w-full h-screen overflow-hidden"
+      className="relative w-full overflow-hidden"
       style={{
+        // Frame the scene to the part of the screen that's actually visible:
+        // the body already pads by the safe areas, so take them off the height.
+        // In-app browsers (X, Instagram) are short and report large insets, so
+        // using 100vh here pushed the name banner and dots off the bottom.
+        height: "calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))",
+        // Children size with cqh (% of this frame's height) instead of vh
+        containerType: "size",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
@@ -344,7 +351,7 @@ export default function StageSelectionScreen({
 
       <Image
         src="/mountain.png"
-        className="min-w-[100vw] min-h-[50vh] max-h-[60vh] absolute top-[50%] left-1/2 -translate-x-1/2 z-10"
+        className="min-w-[100vw] min-h-[50cqh] max-h-[60cqh] absolute top-[50%] left-1/2 -translate-x-1/2 z-10"
         alt="Mountain"
         width={2038}
         height={916}
@@ -357,7 +364,7 @@ export default function StageSelectionScreen({
         alt="Left Cloud"
         width={1939}
         height={592}
-        className="hidden lg:block absolute left-0 top-[15vh] -translate-x-1/4 z-5 w-[40vw] h-auto opacity-80"
+        className="hidden lg:block absolute left-0 top-[15cqh] -translate-x-1/4 z-5 w-[40vw] h-auto opacity-80"
         priority
       />
       <Image
@@ -365,7 +372,7 @@ export default function StageSelectionScreen({
         alt="Right Cloud"
         width={1939}
         height={592}
-        className="hidden lg:block absolute right-0 top-[15vh] translate-x-1/3 z-5 w-[40vw] h-auto opacity-80"
+        className="hidden lg:block absolute right-0 top-[15cqh] translate-x-1/3 z-5 w-[40vw] h-auto opacity-80"
         priority
       />
       {activeTab === "select" && (
@@ -375,13 +382,13 @@ export default function StageSelectionScreen({
               so the heading doesn't cover the tabs on short/landscape screens.
               On short portrait phones (in-app browsers) it drops to one line so
               "Ethan" doesn't run into the circle. */}
-          <h1 className="text-[min(17.5vw,10vh)] short-phone:text-[min(11vw,12vh)] short-phone:whitespace-nowrap md:text-[min(6rem,12vw,12vh)] leading-none text-white text-center uppercase absolute z-20 top-[max(4.75rem,calc(16vh-0.5lh))] md:top-[max(5rem,calc(20vh-0.5lh))] left-0 right-0 mx-5 lg:mx-20 pointer-events-none">
+          <h1 className="text-[min(17.5vw,10cqh)] short-phone:text-[min(11vw,12cqh)] short-phone:whitespace-nowrap md:text-[min(6rem,12vw,12cqh)] leading-none text-white text-center uppercase absolute z-20 top-[max(4.75rem,calc(16cqh-0.5lh))] md:top-[max(5rem,calc(20cqh-0.5lh))] left-0 right-0 mx-5 lg:mx-20 pointer-events-none">
             {uiStrings.selectCharacter}
           </h1>
 
           {/* CIRCLE */}
       <div
-        className={`max-w-[509px] max-h-[509px] w-[40vh] h-[40vh] rounded-full absolute z-8`}
+        className={`max-w-[509px] max-h-[509px] w-[40cqh] h-[40cqh] rounded-full absolute z-8`}
         style={{ 
           backgroundColor: currentEthan.color,
           transition: "background-color 800ms ease-out",
@@ -389,7 +396,7 @@ export default function StageSelectionScreen({
       />
 
       {/* Ethan's Character */}
-      <div className="absolute top-[40%] left-1/2 -translate-x-1/2 z-20 h-[60vh] w-fit flex items-center justify-center overflow-visible">
+      <div className="absolute top-[40%] left-1/2 -translate-x-1/2 z-20 h-[60cqh] w-fit flex items-center justify-center overflow-visible">
         {ethans.map((ethan: Ethan, index: number) => {
           const isOutgoing = animState.outgoingIndex === index;
           const isIncoming = animState.incomingIndex === index;
@@ -443,7 +450,7 @@ export default function StageSelectionScreen({
                 alt={ethan.name}
                 width={431}
                 height={721}
-                className="w-auto h-[60vh] max-w-none"
+                className="w-auto h-[60cqh] max-w-none"
                 priority
               />
               <Image
@@ -451,10 +458,10 @@ export default function StageSelectionScreen({
                 alt={ethan.name}
                 width={431}
                 height={721}
-                className="h-auto w-full max-w-none absolute z-20 scale-110 translate-y-[12vh]"
+                className="h-auto w-full max-w-none absolute z-20 scale-110 translate-y-[12cqh]"
                 priority
               />
-              <h1 className="text-[4vh] absolute text-center uppercase z-20 scale-110 whitespace-nowrap translate-y-[11.5vh]">
+              <h1 className="text-[4cqh] absolute text-center uppercase z-20 scale-110 whitespace-nowrap translate-y-[11.5cqh]">
                 The {ethan.name}
               </h1>
             </div>

@@ -131,7 +131,7 @@ function HomeContent() {
   }, []);
 
   return (
-    <div className="relative overflow-hidden min-h-screen">
+    <div className="relative overflow-hidden">
       <Music screen={currentScreen} selectedCharacter={selectedEthan} />
       <StageSelectionScreen
         ethans={characters}
@@ -178,7 +178,7 @@ function HomeContent() {
 // and the page looks the same before and after JavaScript loads.
 function HomeFallback() {
   return (
-    <div className="relative overflow-hidden min-h-screen">
+    <div className="relative overflow-hidden">
       <StageSelectionScreen ethans={characters} active onSelect={() => {}} />
     </div>
   );
