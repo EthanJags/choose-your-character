@@ -286,16 +286,27 @@ export default function StageSelectionScreen({
       ref={containerRef}
       className="min-h-screen w-full h-screen overflow-hidden"
       style={{
-        backgroundImage: "url('/background.png')",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
       }}
     >
+      {/* Background, fixed so it also fills the phone's safe areas (notch and
+          home-indicator strips) that the body's safe-area padding leaves empty */}
+      <div
+        aria-hidden
+        className="fixed inset-0 pointer-events-none"
+        style={{
+          backgroundImage: "url('/background.png')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+        }}
+      >
+        <div className="absolute inset-0 bg-black/40" />
+      </div>
+
       {/* Top bar toggle */}
       <div className="absolute top-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1 px-1 py-1 bg-white rounded-full shadow-lg">
         <button
@@ -339,7 +350,6 @@ export default function StageSelectionScreen({
         height={916}
         priority
       />
-      <div className="absolute inset-0 bg-black/40" />
 
       {/* Left and Right Clouds - visible on lg screens and above */}
       <Image
@@ -365,7 +375,7 @@ export default function StageSelectionScreen({
               so the heading doesn't cover the tabs on short/landscape screens.
               On short portrait phones (in-app browsers) it drops to one line so
               "Ethan" doesn't run into the circle. */}
-          <h1 className="text-[min(3.75rem,15vw,12vh)] short-phone:text-[min(11vw,12vh)] short-phone:whitespace-nowrap md:text-[min(6rem,12vw,12vh)] leading-none text-white text-center uppercase absolute z-20 top-[max(4.75rem,calc(16vh-0.5lh))] md:top-[max(5rem,calc(20vh-0.5lh))] left-0 right-0 mx-5 lg:mx-20 pointer-events-none">
+          <h1 className="text-[min(17.5vw,10vh)] short-phone:text-[min(11vw,12vh)] short-phone:whitespace-nowrap md:text-[min(6rem,12vw,12vh)] leading-none text-white text-center uppercase absolute z-20 top-[max(4.75rem,calc(16vh-0.5lh))] md:top-[max(5rem,calc(20vh-0.5lh))] left-0 right-0 mx-5 lg:mx-20 pointer-events-none">
             {uiStrings.selectCharacter}
           </h1>
 
