@@ -83,19 +83,7 @@ export const metadata: Metadata = {
         url: `/og/home.jpg?v=${OG_VERSION}`,
         width: 1200,
         height: 630,
-        alt: "Select Your Ethan: the Adventurer, the Engineer, the Artist and the Misc Dude",
-      },
-    ],
-    // Looping spotlight video (regenerate with `npm run og`). Plays where
-    // og:video is supported (Discord, Telegram, iMessage); X shows the image.
-    // Absolute URL: Next does not resolve video URLs against metadataBase.
-    videos: [
-      {
-        url: `${SITE_URL}/og/home.mp4?v=${OG_VERSION}`,
-        secureUrl: `${SITE_URL}/og/home.mp4?v=${OG_VERSION}`,
-        width: 1200,
-        height: 630,
-        type: "video/mp4",
+        alt: "Select Your Ethan: The Adventurer",
       },
     ],
   },
