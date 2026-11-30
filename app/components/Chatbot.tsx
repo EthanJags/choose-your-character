@@ -195,6 +195,19 @@ export default function Chatbot() {
 
   const toggle = useCallback(() => setOpen((v) => !v), []);
 
+  // Size/position only transition while opening or closing. Once the animation
+  // should be over, drop those transitions so the shell snaps to its final size:
+  // iOS Safari can stall a width/height transition partway (e.g. when the tap
+  // lands during a scroll), which left the closed bubble stretched into a tall pill.
+  // `settledOpen` catches up with `open` 400ms after each toggle; while they
+  // differ the size is animating.
+  const [settledOpen, setSettledOpen] = useState(open);
+  const resizing = settledOpen !== open;
+  useEffect(() => {
+    const t = setTimeout(() => setSettledOpen(open), 400);
+    return () => clearTimeout(t);
+  }, [open]);
+
   const handleSubmit = useCallback(
     async (e: React.FormEvent) => {
       e.preventDefault();
@@ -251,9 +264,11 @@ export default function Chatbot() {
         overflow: "hidden",
         transformOrigin: "bottom right",
         visibility: themeReady ? "visible" : "hidden",
-        transition: animate
-          ? "width 320ms cubic-bezier(0.22, 1, 0.36, 1), height 320ms cubic-bezier(0.22, 1, 0.36, 1), right 320ms ease, bottom 320ms ease, border-radius 320ms ease, background 240ms ease, box-shadow 240ms ease, transform 200ms ease"
-          : "none",
+        transition: !animate
+          ? "none"
+          : resizing
+            ? "width 320ms cubic-bezier(0.22, 1, 0.36, 1), height 320ms cubic-bezier(0.22, 1, 0.36, 1), right 320ms ease, bottom 320ms ease, border-radius 320ms ease, background 240ms ease, box-shadow 240ms ease, transform 200ms ease"
+            : "background 240ms ease, box-shadow 240ms ease, transform 200ms ease",
       }}
     >
       <style>{`
