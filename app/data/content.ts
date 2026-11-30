@@ -151,7 +151,7 @@ export const characters: CharacterEntry[] = [
       {
         image: "/projects/engineer/interview-ai/thumbnail.png",
         title: "Interview AI",
-        subtitle: "35+ Users, spread through word of mouth",
+        subtitle: "200+ Users, spread through word of mouth",
         content: "",
         slug: "interview-ai",
         description: "AI-powered mock interview practice platform. Sharpen your interview skills with realistic AI-driven technical and behavioral interviews.",
