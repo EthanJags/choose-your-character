@@ -6,7 +6,7 @@
  *   public/og/<characterSlug>/<projectSlug>.jpg – one card per project page:
  *       title, the character cutout, and the project photo (object-fit: cover)
  *   public/og/home.jpg – homepage card: a screenshot of the real selection
- *       screen, reframed (Adventurer enlarged, UI chrome hidden). Only
+ *       screen, reframed (Adventurer and name banner enlarged, UI chrome hidden). Only
  *       regenerated when you pass the URL of a running copy of the site:
  *
  *   npm run og                                   # project cards only
@@ -87,6 +87,7 @@ const HOME_FRAME = {
   titleShiftY: -58, // px the "Select your Ethan" heading moves up
   titleScale: 1.25,
   arrowGap: 70, // px between the circle's edge and each arrow
+  bannerBottom: 600, // px from the top where the name banner ends
 };
 
 async function captureHome(browser, url) {
@@ -105,12 +106,10 @@ async function captureHome(browser, url) {
       if (cs.position === "fixed" && !fullScreen) hide(el);
     }
     document.querySelectorAll("nextjs-portal").forEach((e) => e.remove());
-    // Projects/About tabs, page dots, and the name banner under the character.
+    // Projects/About tabs and page dots.
     hide([...document.querySelectorAll("button")].find((b) => b.textContent.trim() === "Projects")?.parentElement);
     divs.filter((d) => d.className.includes("bottom-5")).forEach(hide);
-    document.querySelectorAll('img[src*="banner"]').forEach(hide);
     const fig = divs.find((d) => d.className.includes("top-[40%]"));
-    fig.querySelectorAll("h1").forEach(hide);
 
     const circle = divs.find((d) => d.className.includes("rounded-full") && d.className.includes("z-8"));
     const r = circle.getBoundingClientRect();
@@ -121,6 +120,15 @@ async function captureHome(browser, url) {
       const base = getComputedStyle(el).transform;
       el.style.transformOrigin = `${cx - b.left}px ${cy - b.top}px`;
       el.style.transform = `translateY(${c.shiftY}px) ${base === "none" ? "" : base} scale(${c.scale})`;
+    }
+
+    // Scaling pushes the name banner off the bottom edge; lift it (and its
+    // text) back up so its bottom sits bannerBottom px from the top.
+    const banner = [...fig.querySelectorAll('img[src*="banner"]')].find((i) => i.getBoundingClientRect().width > 0);
+    const lift = banner.getBoundingClientRect().bottom - c.bannerBottom;
+    for (const el of [...fig.querySelectorAll('img[src*="banner"]'), ...fig.querySelectorAll("h1")]) {
+      const base = getComputedStyle(el).transform;
+      el.style.transform = `translateY(${-lift / c.scale}px) ${base === "none" ? "" : base}`;
     }
 
     const title = [...document.querySelectorAll("h1")].find((h) => /select your/i.test(h.textContent));
