@@ -251,7 +251,7 @@ export default function StageSelectionScreen({
         e.preventDefault();
         navigateTo(animState.incomingIndex + 1);
       } else if (
-        e.key === "Enter" &&
+        (e.key === "Enter" || e.key === " ") &&
         animState.phase === "idle" &&
         !isInteractiveTarget(e.target)
       ) {
