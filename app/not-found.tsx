@@ -15,6 +15,8 @@ export default function NotFound() {
         backgroundImage: "url('/background.png')",
         backgroundSize: "cover",
         backgroundPosition: "center",
+        padding:
+          "env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)",
       }}
     >
       <div className="absolute inset-0 bg-black/40" />

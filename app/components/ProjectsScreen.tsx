@@ -173,7 +173,7 @@ export default function ProjectsScreen({ ethan }: { ethan: Ethan }) {
 
       {/* Gallery section */}
       <section
-        className="relative z-20 overflow-x-clip px-8 md:px-16 lg:px-24 pt-8 pb-24 md:pt-12 md:pb-32"
+        className="relative z-20 overflow-x-clip pl-[max(2rem,env(safe-area-inset-left))] pr-[max(2rem,env(safe-area-inset-right))] md:pl-[max(4rem,env(safe-area-inset-left))] md:pr-[max(4rem,env(safe-area-inset-right))] lg:px-24 pt-8 pb-24 md:pt-12 md:pb-32"
         style={{ backgroundColor: GALLERY_BG }}
       >
         {variant ? (
