@@ -126,6 +126,18 @@ export const characters: CharacterEntry[] = [
     titleImage: "/engineer-title.png",
     projects: [
       {
+        image: "/projects/engineer/chatdb/thumbnail.png",
+        title: "ChatDB",
+        subtitle: "Turn your data into a chat dashboard",
+        content: "",
+        slug: "chatdb",
+        description:
+          "Upload a CSV or SQLite database and just ask for the charts, tables, and answers you want, then pin and rearrange them into a live dashboard. No code needed, and your dashboards also work inside AI assistants like Claude and ChatGPT.",
+        demoUrl: "https://www.chatdb.io/",
+        demoLabel: "Try It",
+        externalLinkOnly: true,
+      },
+      {
         image: "/projects/engineer/access-ai/thumbnail.png",
         title: "Access AI",
         subtitle: "Best use of TinyFish and Yutori in Creative Corner hackathon",
