@@ -138,6 +138,19 @@ export const characters: CharacterEntry[] = [
         externalLinkOnly: true,
       },
       {
+        image: "/projects/engineer/memes-business/thumbnail.png",
+        title: "Memes.Business",
+        subtitle: "Create, share, and battle memes in seconds",
+        content: "",
+        slug: "memes-business",
+        aspectRatio: "1200/630",
+        description:
+          "Describe a situation and AI turns it into a meme, or let it pick a template for you. Then send memes into battle, where people vote for the funnier one.",
+        demoUrl: "https://www.memes.business/",
+        demoLabel: "Make a Meme",
+        externalLinkOnly: true,
+      },
+      {
         image: "/projects/engineer/access-ai/thumbnail.png",
         title: "Access AI",
         subtitle: "Best use of TinyFish and Yutori in Creative Corner hackathon",

@@ -9,6 +9,7 @@ The site is a "Select your Ethan" game with four characters: the adventurer, the
 
 - [Scribble AI](https://www.ethanjagoda.me/project/engineer/scribble-ai): Bridging the accessibility gap in generative AI. 20,000+ downloads, 800,000+ pieces of content generated, #4 Product of the Day on Product Hunt, $15,000 in grants awarded. Admitted to Berkeley SkyDeck Pad-13 (Batch 16). App: https://apps.apple.com/us/app/scribble-ai/id1662081018
 - [ChatDB](https://www.chatdb.io/): Turn a CSV or SQLite database into a chat dashboard of charts, tables, and answers, no code needed.
+- [Memes.Business](https://www.memes.business/): Create, share, and battle memes in seconds, with AI that turns a situation into a meme.
 - [Access AI](https://tryaccessai.com): Autonomously browses like a visually impaired user, identifies accessibility violations, and exports findings to Linear. Best use of TinyFish and Yutori in Creative Corner hackathon.
 - [Science of Everything](https://thescienceofeverything.vercel.app/): Full production site for a paid contract.
 - [Interview AI](https://dontbombtheinterview.vercel.app): AI-powered mock interview practice platform. 35+ users, spread through word of mouth.
